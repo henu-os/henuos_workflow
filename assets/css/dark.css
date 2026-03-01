@@ -1,0 +1,238 @@
+/* ================================================================
+   HENU WORKFLOW — DARK MODE  (dark.css)
+   Applied via [html.dark] selector.
+   Toggle by adding/removing 'dark' class on <html> element.
+================================================================ */
+
+html.dark body {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+/* ── Sidebar ── */
+html.dark .sidebar {
+    background: linear-gradient(180deg, #0a1628 0%, #0f2040 55%, #0d2d52 100%);
+    border-right: 1px solid #1e293b;
+}
+
+html.dark .sidebar h1,
+html.dark .nav-item {
+    color: #cbd5e1;
+}
+
+html.dark .nav-item.active,
+html.dark .nav-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+/* ── Top nav ── */
+html.dark .topnav {
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+}
+
+html.dark .tab-btn {
+    background: #334155;
+    color: #94a3b8;
+}
+
+html.dark .tab-btn.active,
+html.dark .tab-btn:hover {
+    background: #3b82f6;
+    color: #fff;
+}
+
+html.dark .topnav-time {
+    color: #94a3b8;
+}
+
+html.dark .bell-btn {
+    color: #94a3b8;
+}
+
+/* ── Cards ── */
+html.dark .card,
+html.dark .attendance-card,
+html.dark .tasks-card,
+html.dark .calendar-card,
+html.dark .quick-card,
+html.dark .leave-card,
+html.dark .report-card,
+html.dark .hscard,
+html.dark .stat-card {
+    background: #1e293b;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+html.dark .card-title {
+    color: #e2e8f0;
+}
+
+/* ── Inputs & forms ── */
+html.dark .form-input,
+html.dark .form-select,
+html.dark .form-textarea,
+html.dark select,
+html.dark input[type="text"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark input[type="date"],
+html.dark input[type="number"],
+html.dark textarea {
+    background: #334155;
+    border-color: #475569;
+    color: #e2e8f0;
+}
+
+html.dark .form-input::placeholder,
+html.dark .form-textarea::placeholder {
+    color: #64748b;
+}
+
+html.dark .form-input:focus,
+html.dark .form-select:focus,
+html.dark .form-textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+html.dark .form-label {
+    color: #cbd5e1;
+}
+
+/* ── Buttons ── */
+html.dark .btn-outline {
+    border-color: #475569;
+    color: #cbd5e1;
+}
+
+html.dark .btn-outline:hover {
+    background: #334155;
+}
+
+/* ── Tables ── */
+html.dark .history-table th {
+    background: #0f172a;
+    color: #64748b;
+    border-color: #1e293b;
+}
+
+html.dark .history-table td {
+    color: #cbd5e1;
+    border-color: #1e293b;
+}
+
+html.dark .history-table tr:hover td {
+    background: #1e293b;
+}
+
+/* ── Stat rows / misc ── */
+html.dark .att-stat,
+html.dark .stat-progress {
+    background: #0f172a;
+}
+
+html.dark .pending-task,
+html.dark .completed-task,
+html.dark .task-item {
+    border-bottom-color: #1e293b;
+}
+
+html.dark .page-content {
+    background: #0f172a;
+}
+
+html.dark .main-content {
+    background: #0f172a;
+}
+
+/* ── Modals ── */
+html.dark .modal-content,
+html.dark .settings-modal {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+html.dark .modal-header {
+    border-bottom-color: #334155;
+}
+
+html.dark .settings-section-title {
+    color: #64748b;
+}
+
+html.dark .settings-row {
+    border-bottom-color: #334155;
+}
+
+/* ── Notification panel / User menu ── */
+html.dark .notif-panel,
+html.dark [class*="umenu"] {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+html.dark .notif-item {
+    border-bottom-color: #334155;
+}
+
+/* ── Calendar ── */
+html.dark .cal-day:hover {
+    background: #334155;
+}
+
+/* ── Bottom nav (mobile) ── */
+html.dark .bottom-nav {
+    background: #1e293b;
+    border-top-color: #334155;
+}
+
+html.dark .bottom-nav-item {
+    color: #64748b;
+}
+
+html.dark .bottom-nav-item.active {
+    color: #3b82f6;
+}
+
+/* ── Greeting banner ── */
+html.dark .greeting-banner {
+    background: linear-gradient(120deg, #1e3a5f, #1a4f8a);
+}
+
+/* ── Filter bar ── */
+html.dark .filter-bar select,
+html.dark .filter-bar input {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+/* ── Admin specific ── */
+html.dark .dept-row {
+    background: #0f172a;
+}
+
+html.dark .employee-row:hover {
+    background: #1e293b;
+}
+
+/* ── Settings modal ── */
+html.dark #settingsModal .modal-backdrop {
+    background: rgba(0, 0, 0, .7);
+}
+
+/* ── Scrollbar ── */
+html.dark ::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}

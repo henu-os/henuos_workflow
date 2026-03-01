@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Henu WorkFlow — Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/dark.css" />
+    <style>
+        .greeting-banner {
+            background: linear-gradient(120deg, #1a3a6b 0%, #2456a4 50%, #1e7ecf 100%);
+            border-radius: 20px;
+            padding: 28px 32px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .greeting-banner::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, .06);
+            border-radius: 50%;
+        }
+
+        .greeting-banner h2 {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .greeting-banner .sub {
+            font-size: 14px;
+            opacity: .8;
+            margin-top: 4px;
+        }
+
+        .checkin-state {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-check {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #3b82f6;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all .2s;
+        }
+
+        .task-check.done {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: #fff;
+            font-size: 12px;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .quick-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, .12);
+        }
+
+        .quick-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .quick-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .quick-sub {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 3px;
+        }
+
+        @media(max-width:768px) {
+            .quick-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <img src="LOGO.jpeg" alt="Henu Logo" class="logo-icon"
+                    style="width:38px;height:38px;border-radius:10px;object-fit:cover;" />
+                <h1>Henu<br>WorkFlow</h1>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active"><span class="nav-icon">🏠</span>Dashboard</a>
+                <a href="attendance.html" class="nav-item"><span class="nav-icon">📅</span>Attendance</a>
+                <a href="leaves.html" class="nav-item"><span class="nav-icon">🌿</span>Leaves</a>
+                <a href="report.html" class="nav-item"><span class="nav-icon">📋</span>Reports</a>
+                <a href="history.html" class="nav-item"><span class="nav-icon">🕐</span>History</a>
+            </nav>
+            <div class="sidebar-art">
+                <svg viewBox="0 0 240 90" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="60" width="240" height="30" fill="rgba(255,255,255,0.06)" />
+                    <rect x="10" y="35" width="25" height="55" fill="rgba(255,255,255,0.08)" rx="2" />
+                    <rect x="42" y="25" width="18" height="65" fill="rgba(255,255,255,0.06)" rx="2" />
+                    <rect x="66" y="40" width="30" height="50" fill="rgba(255,255,255,0.09)" rx="2" />
+                    <rect x="102" y="20" width="22" height="70" fill="rgba(255,255,255,0.07)" rx="2" />
+                    <rect x="130" y="38" width="28" height="52" fill="rgba(255,255,255,0.08)" rx="2" />
+                    <rect x="164" y="28" width="20" height="62" fill="rgba(255,255,255,0.06)" rx="2" />
+                    <rect x="190" y="42" width="35" height="48" fill="rgba(255,255,255,0.07)" rx="2" />
+                    <circle cx="20" cy="60" r="8" fill="rgba(34,197,94,0.35)" />
+                    <circle cx="80" cy="62" r="7" fill="rgba(34,197,94,0.3)" />
+                    <circle cx="150" cy="61" r="9" fill="rgba(34,197,94,0.35)" />
+                    <circle cx="220" cy="63" r="7" fill="rgba(34,197,94,0.28)" />
+                </svg>
+            </div>
+            <div class="sidebar-bottom">
+                <div class="nav-item settings-trigger"><span class="nav-icon">⚙️</span>Settings</div>
+                <a href="index.html" class="nav-item" data-logout><span class="nav-icon">🚪</span>Log Out</a>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <nav class="topnav">
+                <div class="topnav-left">
+                    <button class="hamburger" id="hamburgerBtn">☰</button>
+                    <a href="dashboard.html"><button class="tab-btn active">Dashboard</button></a>
+                    <a href="attendance.html"><button class="tab-btn">Attendance</button></a>
+                    <a href="leaves.html"><button class="tab-btn">Leaves</button></a>
+                    <a href="report.html"><button class="tab-btn">Reports</button></a>
+                </div>
+                <div class="topnav-right">
+                    <div class="topnav-time live-clock">--:-- --</div>
+                    <button class="bell-btn">🔔<span class="bell-badge" style="display:none;"></span></button>
+                    <div class="user-info">
+                        <div class="user-avatar">--</div>
+                        <span class="user-name">Loading…</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="page-content">
+                <!-- Greeting banner -->
+                <div class="greeting-banner">
+                    <h2>👋 Welcome back, <span id="greetName">User</span>!</h2>
+                    <div class="sub">📅 <span class="page-date"></span> · <span class="live-clock">--:-- --</span></div>
+                    <div class="checkin-state" id="checkInArea">
+                        <button class="btn btn-success" id="checkInBtn" style="min-width:140px;">✅ Check In</button>
+                        <div id="checkInStatus"
+                            style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#fff;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-bottom:20px;">
+                    <!-- Today's Tasks -->
+                    <div class="card">
+                        <div class="card-title">📋 Today's Tasks <span id="taskCount"
+                                style="font-size:12px;color:#94a3b8;font-weight:400;margin-left:6px;"></span></div>
+                        <div id="taskList">
+                            <div style="text-align:center;padding:20px;color:#94a3b8;font-size:13px;">Loading tasks…
+                            </div>
+                        </div>
+                        <a href="attendance.html"
+                            style="display:block;margin-top:12px;font-size:13px;font-weight:600;color:#3b82f6;">View All
+                            Tasks ›</a>
+                    </div>
+
+                    <!-- Attendance Status -->
+                    <div class="card">
+                        <div class="card-title">📊 Today's Overview</div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                            <div style="background:#f0fdf4;border-radius:12px;padding:14px;text-align:center;">
+                                <div style="font-size:22px;font-weight:800;color:#22c55e;" id="todayCheckin">--:--</div>
+                                <div style="font-size:11px;color:#64748b;font-weight:600;">Check-In Time</div>
+                            </div>
+                            <div style="background:#fef3c7;border-radius:12px;padding:14px;text-align:center;">
+                                <div style="font-size:22px;font-weight:800;color:#f59e0b;" id="todayHours">0h</div>
+                                <div style="font-size:11px;color:#64748b;font-weight:600;">Hours Worked</div>
+                            </div>
+                            <div style="background:#eff6ff;border-radius:12px;padding:14px;text-align:center;">
+                                <div style="font-size:22px;font-weight:800;color:#3b82f6;" id="monthPresent">--</div>
+                                <div style="font-size:11px;color:#64748b;font-weight:600;">Days This Month</div>
+                            </div>
+                            <div style="background:#f5f3ff;border-radius:12px;padding:14px;text-align:center;">
+                                <div style="font-size:22px;font-weight:800;color:#8b5cf6;" id="taskDone">--</div>
+                                <div style="font-size:11px;color:#64748b;font-weight:600;">Tasks Done</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-title">⚡ Quick Actions</div>
+                    <div class="quick-grid">
+                        <a href="leaves.html" style="text-decoration:none;">
+                            <div class="quick-card">
+                                <div class="quick-icon">🌿</div>
+                                <div class="quick-title">Apply Leave</div>
+                                <div class="quick-sub">Submit request</div>
+                            </div>
+                        </a>
+                        <a href="report.html" style="text-decoration:none;">
+                            <div class="quick-card">
+                                <div class="quick-icon">📋</div>
+                                <div class="quick-title">Daily Report</div>
+                                <div class="quick-sub">End of day</div>
+                            </div>
+                        </a>
+                        <a href="history.html" style="text-decoration:none;">
+                            <div class="quick-card">
+                                <div class="quick-icon">🕐</div>
+                                <div class="quick-title">History</div>
+                                <div class="quick-sub">Attendance log</div>
+                            </div>
+                        </a>
+                        <a href="attendance.html" style="text-decoration:none;">
+                            <div class="quick-card">
+                                <div class="quick-icon">📍</div>
+                                <div class="quick-title">GPS Check-In</div>
+                                <div class="quick-sub">Mark attendance</div>
+                            </div>
+                        </a>
+                        <div class="quick-card" onclick="window.openSettings?.()">
+                            <div class="quick-icon">⚙️</div>
+                            <div class="quick-title">Settings</div>
+                            <div class="quick-sub">Profile & prefs</div>
+                        </div>
+                        <a href="admin.html" style="text-decoration:none;" id="adminLink" class="hidden">
+                            <div class="quick-card">
+                                <div class="quick-icon">👑</div>
+                                <div class="quick-title">Admin Panel</div>
+                                <div class="quick-sub">Manage team</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="bottom-nav-items">
+            <a href="dashboard.html" class="bottom-nav-item active"><span class="bn-icon">🏠</span>Dashboard</a>
+            <a href="attendance.html" class="bottom-nav-item"><span class="bn-icon">📅</span>Attendance</a>
+            <a href="leaves.html" class="bottom-nav-item"><span class="bn-icon">🌿</span>Leaves</a>
+            <a href="report.html" class="bottom-nav-item"><span class="bn-icon">📋</span>Reports</a>
+            <a href="history.html" class="bottom-nav-item"><span class="bn-icon">🕐</span>History</a>
+        </div>
+    </nav>
+
+    <script src="assets/js/app.js"></script>
+
+    <!-- Instant display from session cache (before Firebase loads) -->
+    <script>
+        (function () {
+            const n = sessionStorage.getItem('_hwName');
+            const r = sessionStorage.getItem('_hwRole');
+            if (n) {
+                const el = document.getElementById('greetName');
+                if (el) el.textContent = n;
+            }
+            if (r && r !== 'employee') {
+                document.getElementById('adminLink')?.classList.remove('hidden');
+            }
+        })();
+    </script>
+
+    <script type="module">
+        import { auth, db } from './assets/js/firebase-config.js';
+        import './assets/js/auth.js';
+        import './assets/js/settings.js';
+        import {
+            doc, getDoc, setDoc, getDocs, collection,
+            query, where, orderBy, limit, onSnapshot, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const today = new Date().toISOString().split('T')[0];
+
+        window.authGuard && window.authGuard(async (user, userData) => {
+            const uid = user.uid;
+            const name = userData?.name || user.displayName || 'User';
+
+            // ── Cache for instant render on next load ──
+            sessionStorage.setItem('_hwName', name);
+            sessionStorage.setItem('_hwRole', userData?.role || 'employee');
+
+            // Greet
+            document.getElementById('greetName').textContent = name;
+
+            // Show admin link if not employee
+            if (userData?.role && userData.role !== 'employee') {
+                document.getElementById('adminLink')?.classList.remove('hidden');
+            }
+
+            // ── Today's attendance — real-time listener ──────────────
+            // onSnapshot fires immediately with cached data, then again
+            // when server confirms, so the button always reflects reality.
+            const attRef = doc(db, 'attendance', `${uid}_${today}`);
+            let listenerAttached = false;
+            onSnapshot(attRef, (attDoc) => {
+                const att = attDoc.exists() ? attDoc.data() : null;
+                updateAttendanceUI(att, attRef, uid, listenerAttached);
+                listenerAttached = true; // prevent duplicate btn listeners
+            });
+
+            // ── Live task list ──
+            const qTask = query(collection(db, 'tasks'), where('uid', '==', uid), where('date', '==', today), orderBy('createdAt', 'desc'), limit(5));
+            onSnapshot(qTask, snap => {
+                const list = document.getElementById('taskList');
+                const count = document.getElementById('taskCount');
+                if (!snap.docs.length) {
+                    if (list) list.innerHTML = '<div style="text-align:center;padding:20px;color:#94a3b8;font-size:13px;">No tasks today — <a href="report.html" style="color:#3b82f6;">Add in Reports ›</a></div>';
+                    if (count) count.textContent = '';
+                    return;
+                }
+                const done = snap.docs.filter(d => d.data().completed).length;
+                if (count) count.textContent = `${done}/${snap.docs.length}`;
+                if (list) list.innerHTML = '';
+                snap.docs.forEach(d => {
+                    const data = d.data();
+                    const row = document.createElement('div');
+                    row.className = 'task-item';
+                    const cbId = 'tcb_' + d.id;
+                    row.innerHTML = `
+            <div class="task-check ${data.completed ? 'done' : ''}" id="tc_${d.id}">${data.completed ? '✓' : ''}</div>
+            <label for="${cbId}" style="font-size:13px;font-weight:500;flex:1;cursor:pointer;${data.completed ? 'text-decoration:line-through;opacity:.6;' : ''}">${data.title}</label>
+            <span class="badge badge-${data.priority === 'high' ? 'red' : data.priority === 'medium' ? 'orange' : 'blue'}">${data.priority || 'low'}</span>
+          `;
+                    row.querySelector('.task-check').addEventListener('click', async function () {
+                        const newVal = !data.completed;
+                        await setDoc(doc(db, 'tasks', d.id), { completed: newVal }, { merge: true });
+                    });
+                    list.appendChild(row);
+                });
+                if (document.getElementById('taskDone')) document.getElementById('taskDone').textContent = done;
+            });
+
+            // ── Monthly attendance count ──
+            const mStr = today.slice(0, 7);
+            const qAtt = query(collection(db, 'attendance'), where('uid', '==', uid), where('date', '>=', mStr + '-01'));
+            const mnth = await getDocs(qAtt);
+            if (document.getElementById('monthPresent')) document.getElementById('monthPresent').textContent = mnth.size;
+        });
+
+        function updateAttendanceUI(att, attRef, uid, skipListener) {
+            const btn = document.getElementById('checkInBtn');
+            const status = document.getElementById('checkInStatus');
+            const ci = document.getElementById('todayCheckin');
+            const hrs = document.getElementById('todayHours');
+
+            if (!btn) return;
+
+            // Normalize: attendance page uses checkIn/checkOut;
+            // dashboard uses checkInTime/checkOutTime — support BOTH
+            const ciTS = att?.checkInTime || att?.checkIn;
+            const coTS = att?.checkOutTime || att?.checkOut;
+
+            // ── Already fully checked out ──────────────────────────
+            if (att && coTS) {
+                btn.textContent = '✅ Day Done';
+                btn.disabled = true;
+                btn.className = btn.className.replace('btn-danger', 'btn-success');
+                const ciTime = ciTS?.toDate
+                    ? ciTS.toDate().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+                    : att?.checkInTimeLocal || '--:--';
+                if (ci) ci.textContent = ciTime;
+                if (hrs && att.hoursWorked) hrs.textContent = att.hoursWorked.toFixed(1) + 'h';
+                return;
+            }
+
+            // ── Checked in, not yet checked out ───────────────────
+            if (att && !coTS) {
+                const ciTime = ciTS?.toDate
+                    ? ciTS.toDate().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+                    : att?.checkInTimeLocal || '--:--';
+                btn.textContent = '🔴 Check Out';
+                btn.disabled = false;
+                // Replace class: remove btn-success → add btn-danger
+                btn.className = btn.className.replace('btn-success', 'btn-danger');
+                if (ci) ci.textContent = ciTime;
+                if (status) status.innerHTML =
+                    `<span class="badge badge-green" style="font-size:13px;">
+                        ✅ ${att.status === 'late' ? 'Late' : 'Present'} since ${ciTime}
+                     </span>`;
+            } else {
+                // ── Not checked in yet ─────────────────────────────
+                btn.textContent = '✅ Check In';
+                btn.disabled = false;
+                btn.className = btn.className.replace('btn-danger', 'btn-success');
+                if (status) status.innerHTML = '';
+            }
+
+            // Attach click listener only once (skipListener = true on subsequent snapshots)
+            if (skipListener) return;
+
+            btn.onclick = async () => {
+                if (btn.disabled) return;
+                btn.disabled = true;
+
+                if (!att) {
+                    // ── CHECK IN ──────────────────────────────────
+                    const now = new Date();
+                    const late = now.getHours() > 9 || (now.getHours() === 9 && now.getMinutes() > 30);
+                    const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+                    await setDoc(attRef, {
+                        uid, date: today,
+                        checkInTime: serverTimestamp(),
+                        checkIn: serverTimestamp(),       // alias: attendance page compat
+                        checkInTimeLocal: timeStr,
+                        checkOutTime: null,
+                        checkOut: null,                  // alias
+                        checkInMethod: 'Manual',
+                        status: late ? 'late' : 'present',
+                        hoursWorked: 0, overtime: 0
+                    });
+                    showToast(`✅ Checked in at ${timeStr}!`, 'success');
+                    // onSnapshot will auto-update the button — no reload needed
+                } else {
+                    // ── CHECK OUT — redirect to report ────────────
+                    // Use whichever checkIn field exists
+                    const ciStart = (att.checkInTime || att.checkIn)?.toDate?.()?.getTime() || Date.now();
+                    const h = +((Date.now() - ciStart) / 3600000).toFixed(2);
+                    await setDoc(attRef, {
+                        checkOutTime: serverTimestamp(),
+                        checkOut: serverTimestamp(),      // alias
+                        hoursWorked: h,
+                        overtime: Math.max(0, h - 9)
+                    }, { merge: true });
+                    showToast(`🔴 Checked out — ${h}h logged. Fill your report!`, 'success');
+                    setTimeout(() => { window.location.href = 'report.html?checkout=1'; }, 1500);
+                }
+            };
+        }
+
+    </script>
+</body>
+
+</html>

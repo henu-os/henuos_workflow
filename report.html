@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Henu WorkFlow — Daily Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/dark.css" />
+    <style>
+        .report-banner {
+            background: linear-gradient(120deg, #1a3a6b 0%, #2456a4 55%, #1e7ecf 100%);
+            border-radius: 20px;
+            padding: 24px 30px;
+            color: #fff;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .report-banner::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            width: 160px;
+            height: 160px;
+            background: rgba(255, 255, 255, .06);
+            border-radius: 50%;
+        }
+
+        .report-section {
+            background: #fff;
+            border-radius: 18px;
+            padding: 24px 26px;
+            box-shadow: var(--shadow);
+            margin-bottom: 18px;
+        }
+
+        .report-section-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 15px;
+            font-weight: 800;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .report-section-title {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .report-textarea {
+            width: 100%;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px 18px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
+            background: #f8fafc;
+            resize: vertical;
+            outline: none;
+            line-height: 1.7;
+            min-height: 120px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .report-textarea:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(36, 86, 164, .08);
+        }
+
+        .time-entry-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .time-slot {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .time-slot label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+            display: block;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .time-slot input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+        }
+
+        .checkout-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, .18);
+            border-radius: 12px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .char-count {
+            font-size: 11px;
+            color: #94a3b8;
+            text-align: right;
+            margin-top: 4px;
+        }
+
+        /* Submitted state */
+        .submitted-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 40px 32px;
+            text-align: center;
+            animation: popIn .4s cubic-bezier(.34, 1.56, .64, 1);
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(.85);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <img src="LOGO.jpeg" alt="Henu Logo" class="logo-icon"
+                    style="width:38px;height:38px;border-radius:10px;object-fit:cover;" />
+                <h1>Henu<br>WorkFlow</h1>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item"><span class="nav-icon">🏠</span>Dashboard</a>
+                <a href="attendance.html" class="nav-item"><span class="nav-icon">📅</span>Attendance</a>
+                <a href="leaves.html" class="nav-item"><span class="nav-icon">🌿</span>Leaves</a>
+                <a href="report.html" class="nav-item active"><span class="nav-icon">📋</span>Reports</a>
+                <a href="history.html" class="nav-item"><span class="nav-icon">🕐</span>History</a>
+            </nav>
+            <div class="sidebar-art"><svg viewBox="0 0 240 90" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="60" width="240" height="30" fill="rgba(255,255,255,0.06)" />
+                    <rect x="10" y="35" width="25" height="55" fill="rgba(255,255,255,0.08)" rx="2" />
+                    <rect x="42" y="25" width="18" height="65" fill="rgba(255,255,255,0.06)" rx="2" />
+                    <rect x="66" y="40" width="30" height="50" fill="rgba(255,255,255,0.09)" rx="2" />
+                    <rect x="102" y="20" width="22" height="70" fill="rgba(255,255,255,0.07)" rx="2" />
+                    <rect x="130" y="38" width="28" height="52" fill="rgba(255,255,255,0.08)" rx="2" />
+                    <rect x="164" y="28" width="20" height="62" fill="rgba(255,255,255,0.06)" rx="2" />
+                    <rect x="190" y="42" width="35" height="48" fill="rgba(255,255,255,0.07)" rx="2" />
+                    <circle cx="20" cy="60" r="8" fill="rgba(34,197,94,0.35)" />
+                    <circle cx="80" cy="62" r="7" fill="rgba(34,197,94,0.3)" />
+                    <circle cx="150" cy="61" r="9" fill="rgba(34,197,94,0.35)" />
+                    <circle cx="220" cy="63" r="7" fill="rgba(34,197,94,0.28)" />
+                </svg></div>
+            <div class="sidebar-bottom">
+                <div class="nav-item settings-trigger"><span class="nav-icon">⚙️</span>Settings</div>
+                <a href="index.html" class="nav-item" data-logout><span class="nav-icon">🚪</span>Log Out</a>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <nav class="topnav">
+                <div class="topnav-left">
+                    <button class="hamburger" id="hamburgerBtn">☰</button>
+                    <a href="dashboard.html"><button class="tab-btn">Dashboard</button></a>
+                    <a href="attendance.html"><button class="tab-btn">Attendance</button></a>
+                    <a href="leaves.html"><button class="tab-btn">Leaves</button></a>
+                    <a href="report.html"><button class="tab-btn active">Reports</button></a>
+                </div>
+                <div class="topnav-right">
+                    <div class="topnav-time live-clock">--:-- --</div>
+                    <button class="bell-btn">🔔<span class="bell-badge" style="display:none;"></span></button>
+                    <div class="user-info">
+                        <div class="user-avatar">--</div><span class="user-name">Loading…</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="page-content">
+
+                <!-- Top banner -->
+                <div class="report-banner">
+                    <div style="font-size:21px;font-weight:800;">📋 End of Day Report</div>
+                    <div style="font-size:14px;opacity:.8;margin-top:4px;">📅 <span class="page-date"></span></div>
+                    <div id="checkoutBadge" style="display:none;" class="checkout-badge">
+                        🔴 Just checked out — fill your report below!
+                    </div>
+                </div>
+
+                <!-- Form wrapper -->
+                <div id="reportForm">
+
+                    <!-- ── SECTION 1: What work did you do today? ── -->
+                    <div class="report-section">
+                        <div class="report-section-title">
+                            <span class="report-section-num">1</span>
+                            What work did you do today?
+                        </div>
+                        <textarea id="workDone" class="report-textarea" rows="6" maxlength="2000"
+                            placeholder="Describe all the tasks and work you completed today. Be specific — what features did you build, what problems did you solve, what meetings did you attend?&#10;&#10;Example:&#10;• Completed login module and connected it to the database&#10;• Reviewed and merged 3 pull requests&#10;• Attended product planning call with the team&#10;• Fixed UI bug in the dashboard sidebar"></textarea>
+                        <div class="char-count"><span id="c1">0</span> / 2000</div>
+                    </div>
+
+                    <!-- ── SECTION 2: Time details ── -->
+                    <div class="report-section">
+                        <div class="report-section-title">
+                            <span class="report-section-num">2</span>
+                            At what time did you work, and for how long?
+                        </div>
+                        <div class="time-entry-grid">
+                            <div class="time-slot">
+                                <label>🟢 Work Started At</label>
+                                <input type="time" id="startTime" />
+                            </div>
+                            <div class="time-slot">
+                                <label>🔴 Work Ended At</label>
+                                <input type="time" id="endTime" />
+                            </div>
+                            <div class="time-slot">
+                                <label>⏱️ Total Hours Worked</label>
+                                <input type="text" id="totalHours" placeholder="e.g. 7h 30m" readonly
+                                    style="color:#3b82f6;font-weight:700;" />
+                            </div>
+                            <div class="time-slot">
+                                <label>☕ Breaks Taken</label>
+                                <input type="text" id="breaks" placeholder="e.g. 45 min lunch" />
+                            </div>
+                        </div>
+                        <div style="margin-top:14px;">
+                            <label
+                                style="font-size:13px;font-weight:600;color:#64748b;display:block;margin-bottom:8px;">
+                                📝 Any additional notes on your schedule today
+                            </label>
+                            <textarea id="timeNotes" class="report-textarea" rows="2"
+                                placeholder="e.g. Had a 2-hour product planning session from 3–5 PM…"
+                                style="min-height:70px;"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- ── SECTION 3: What results did you get? ── -->
+                    <div class="report-section">
+                        <div class="report-section-title">
+                            <span class="report-section-num">3</span>
+                            What results did you get?
+                        </div>
+                        <textarea id="results" class="report-textarea" rows="5" maxlength="2000"
+                            placeholder="What were the outcomes of your work today? Did you achieve what you planned?&#10;&#10;Example:&#10;• Login module is now fully functional and tested ✅&#10;• All 3 PRs merged, no conflicts&#10;• Dashboard bug resolved — confirmed working on mobile&#10;• Still pending: API integration for payment module (carry to tomorrow)"></textarea>
+                        <div class="char-count"><span id="c3">0</span> / 2000</div>
+                    </div>
+
+                    <!-- Submit -->
+                    <button class="btn btn-primary btn-full" id="submitReport"
+                        style="font-size:15px;padding:16px;border-radius:14px;">
+                        📤 Submit Report
+                    </button>
+                    <div style="font-size:12px;color:#94a3b8;text-align:center;margin-top:10px;">
+                        Your report will be visible to your manager immediately after submission.
+                    </div>
+
+                </div><!-- /reportForm -->
+
+                <!-- Submitted confirmation (hidden by default) -->
+                <div id="submittedCard" style="display:none;">
+                    <div class="submitted-card">
+                        <div style="font-size:60px;margin-bottom:12px;">🎉</div>
+                        <div style="font-size:22px;font-weight:800;margin-bottom:8px;">Report Submitted!</div>
+                        <div style="font-size:14px;color:#64748b;margin-bottom:24px;">
+                            Your manager can now see your work for today.
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
+                            <div style="background:#f0fdf4;border-radius:14px;padding:16px;text-align:center;">
+                                <div style="font-size:22px;font-weight:800;color:#22c55e;" id="summHours">—</div>
+                                <div style="font-size:11px;color:#64748b;font-weight:600;">Hours Worked</div>
+                            </div>
+                            <div style="background:#eff6ff;border-radius:14px;padding:16px;text-align:center;">
+                                <div style="font-size:22px;font-weight:800;color:#3b82f6;" id="summTime">—</div>
+                                <div style="font-size:11px;color:#64748b;font-weight:600;">Submitted At</div>
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:12px;justify-content:center;">
+                            <a href="dashboard.html"><button class="btn btn-primary">🏠 Back to Dashboard</button></a>
+                            <button class="btn btn-outline"
+                                onclick="document.getElementById('submittedCard').style.display='none';document.getElementById('reportForm').style.display='block';">✏️
+                                Edit Report</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="bottom-nav-items">
+            <a href="dashboard.html" class="bottom-nav-item"><span class="bn-icon">🏠</span>Dashboard</a>
+            <a href="attendance.html" class="bottom-nav-item"><span class="bn-icon">📅</span>Attendance</a>
+            <a href="leaves.html" class="bottom-nav-item"><span class="bn-icon">🌿</span>Leaves</a>
+            <a href="report.html" class="bottom-nav-item active"><span class="bn-icon">📋</span>Reports</a>
+            <a href="history.html" class="bottom-nav-item"><span class="bn-icon">🕐</span>History</a>
+        </div>
+    </nav>
+
+    <script src="assets/js/app.js"></script>
+    <script type="module">
+        import { auth, db } from './assets/js/firebase-config.js';
+        import './assets/js/auth.js';
+        import './assets/js/settings.js';
+        import {
+            collection, addDoc, doc, setDoc, getDoc, getDocs,
+            query, where, orderBy, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const today = new Date().toISOString().split('T')[0];
+
+        // Show checkout badge if redirected from dashboard checkout
+        if (new URLSearchParams(location.search).get('checkout') === '1') {
+            document.getElementById('checkoutBadge').style.display = 'inline-flex';
+        }
+
+        // ── Char counters ────────────────────────────────────────
+        function wireCounter(textareaId, countId) {
+            const ta = document.getElementById(textareaId);
+            const sp = document.getElementById(countId);
+            if (!ta || !sp) return;
+            ta.addEventListener('input', () => sp.textContent = ta.value.length);
+        }
+        wireCounter('workDone', 'c1');
+        wireCounter('results', 'c3');
+
+        // ── Auto-calculate hours from start/end time ─────────────
+        function calcHours() {
+            const s = document.getElementById('startTime').value;
+            const e = document.getElementById('endTime').value;
+            if (!s || !e) return;
+            const [sh, sm] = s.split(':').map(Number);
+            const [eh, em] = e.split(':').map(Number);
+            let mins = (eh * 60 + em) - (sh * 60 + sm);
+            if (mins <= 0) return;
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            document.getElementById('totalHours').value = `${h}h ${m}m`;
+        }
+        document.getElementById('startTime').addEventListener('change', calcHours);
+        document.getElementById('endTime').addEventListener('change', calcHours);
+
+        // ── Auth guard + pre-fill check-in/out times ─────────────
+        window.authGuard && window.authGuard(async (user, userData) => {
+            const uid = user.uid;
+            const name = userData?.name || user.displayName || 'Employee';
+
+            // Pre-fill times from today's attendance record
+            try {
+                const attDoc = await getDoc(doc(db, 'attendance', `${uid}_${today}`));
+                if (attDoc.exists()) {
+                    const att = attDoc.data();
+                    if (att.checkInTime?.toDate) {
+                        const ci = att.checkInTime.toDate();
+                        document.getElementById('startTime').value =
+                            ci.toTimeString().slice(0, 5); // HH:MM
+                    }
+                    if (att.checkOutTime?.toDate) {
+                        const co = att.checkOutTime.toDate();
+                        document.getElementById('endTime').value =
+                            co.toTimeString().slice(0, 5);
+                    }
+                    calcHours();
+                }
+            } catch (e) { /* no att record yet */ }
+
+            // Check if today's report already exists
+            try {
+                const q = query(
+                    collection(db, 'reports'),
+                    where('uid', '==', uid),
+                    where('date', '==', today)
+                );
+                const snap = await getDocs(q);
+                if (!snap.empty) {
+                    const r = snap.docs[0].data();
+                    // Pre-fill existing data
+                    if (r.workDone) document.getElementById('workDone').value = r.workDone;
+                    if (r.timeNotes) document.getElementById('timeNotes').value = r.timeNotes;
+                    if (r.breaks) document.getElementById('breaks').value = r.breaks;
+                    if (r.results) document.getElementById('results').value = r.results;
+                    if (r.startTime) document.getElementById('startTime').value = r.startTime;
+                    if (r.endTime) document.getElementById('endTime').value = r.endTime;
+                    if (r.totalHours) document.getElementById('totalHours').value = r.totalHours;
+                    // Update char counters
+                    document.getElementById('c1').textContent = (r.workDone || '').length;
+                    document.getElementById('c3').textContent = (r.results || '').length;
+                }
+            } catch (e) { /* */ }
+
+            // ── Submit ───────────────────────────────────────────
+            document.getElementById('submitReport').addEventListener('click', async () => {
+                const workDone = document.getElementById('workDone').value.trim();
+                const startTime = document.getElementById('startTime').value;
+                const endTime = document.getElementById('endTime').value;
+                const totalHours = document.getElementById('totalHours').value.trim() || '—';
+                const breaks = document.getElementById('breaks').value.trim();
+                const timeNotes = document.getElementById('timeNotes').value.trim();
+                const results = document.getElementById('results').value.trim();
+
+                if (!workDone) { showToast('⚠️ Please fill in what work you did today (Section 1)', 'error'); return; }
+                if (!startTime) { showToast('⚠️ Please enter your work start time (Section 2)', 'error'); return; }
+                if (!results) { showToast('⚠️ Please fill in the results you got (Section 3)', 'error'); return; }
+
+                const btn = document.getElementById('submitReport');
+                btn.innerHTML = '<span style="display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px;"></span> Submitting…';
+                btn.disabled = true;
+
+                const now = new Date();
+                const payload = {
+                    uid, name,
+                    date: today,
+                    workDone, startTime, endTime, totalHours,
+                    breaks, timeNotes, results,
+                    submittedAt: serverTimestamp(),
+                    // Fields managers need to see
+                    employeeName: name,
+                    employeeRole: userData?.role || 'employee',
+                    department: userData?.department || '',
+                    // For backward compat
+                    tasks_completed: workDone,
+                    time_spent: totalHours,
+                    blockers: timeNotes,
+                    next_plan: results,
+                    productivity: 4
+                };
+
+                try {
+                    // Upsert: one report per user per day
+                    const q = query(
+                        collection(db, 'reports'),
+                        where('uid', '==', uid),
+                        where('date', '==', today)
+                    );
+                    const existing = await getDocs(q);
+                    if (!existing.empty) {
+                        await setDoc(doc(db, 'reports', existing.docs[0].id), payload, { merge: true });
+                    } else {
+                        await addDoc(collection(db, 'reports'), payload);
+                    }
+
+                    // Show success card
+                    document.getElementById('reportForm').style.display = 'none';
+                    document.getElementById('submittedCard').style.display = 'block';
+                    document.getElementById('summHours').textContent = totalHours;
+                    document.getElementById('summTime').textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+                    showToast('📤 Report submitted! Manager can see it now.', 'success');
+                } catch (e) {
+                    showToast('❌ Submit failed: ' + e.message, 'error');
+                    btn.textContent = '📤 Submit Report';
+                    btn.disabled = false;
+                }
+            });
+        });
+
+        // Spinner CSS injection
+        const sp = document.createElement('style');
+        sp.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+        document.head.appendChild(sp);
+    </script>
+</body>
+
+</html>
